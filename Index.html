@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TechStore - Solusi lengkap untuk kebutuhan teknologi Anda. Menyediakan laptop berkualitas dan layanan service komputer profesional."
+    />
+    <title>TechStore - Penjualan Laptop & Service Komputer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #4a6bff;
+        --secondary: #ff6b8b;
+        --accent: #6cffb2;
+        --light: #f8f9ff;
+        --dark: #2d3748;
+        --text: #4a5568;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7ff;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(135deg, var(--primary), #6a5af9);
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 10px;
+        color: var(--accent);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        padding: 8px 12px;
+        border-radius: 4px;
+      }
+
+      nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: var(--accent);
+        color: var(--dark);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .cta-button {
+        background-color: var(--accent);
+        color: var(--dark);
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 10px rgba(108, 255, 178, 0.3);
+        border: none;
+        cursor: pointer;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(108, 255, 178, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #e0e7ff, #f0f4ff);
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        color: var(--text);
+      }
+
+      /* Services Section */
+      .services {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        color: var(--dark);
+        font-size: 2.2rem;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+        border-top: 4px solid var(--primary);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .service-card h3 {
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      /* Products Section */
+      .products {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f0f4ff, #e0e7ff);
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-img {
+        height: 200px;
+        background-color: #f5f7ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+
+      .product-card:hover .product-img img {
+        transform: scale(1.05);
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .product-info h3 {
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      .product-price {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: var(--light);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        margin-right: 15px;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 80px 0;
+        background: linear-gradient(135deg, var(--primary), #6a5af9);
+        color: white;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px;
+      }
+
+      .contact-info h3 {
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .contact-detail {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .contact-detail i {
+        margin-right: 15px;
+        font-size: 1.2rem;
+        color: var(--accent);
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .contact-form button {
+        background-color: var(--accent);
+        color: var(--dark);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .contact-form button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 50px 0 20px;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-col h4 {
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        color: var(--accent);
+      }
+
+      .footer-col ul {
+        list-style: none;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a {
+        color: #cbd5e0;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--accent);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        transition: all 0.3s;
+      }
+
+      .social-links a:hover {
+        background-color: var(--accent);
+        color: var(--dark);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #a0aec0;
+        font-size: 0.9rem;
+      }
+
+      /* Modal Styling */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        position: relative;
+        animation: modalFade 0.3s;
+      }
+
+      @keyframes modalFade {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+      }
+
+      .modal-title {
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--dark);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
+      }
+
+      .order-summary {
+        background-color: var(--light);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .order-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+
+      .success-message {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .success-icon {
+        font-size: 4rem;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+
+      /* Cart Styling */
+      .cart-modal {
+        max-width: 600px;
+      }
+
+      .cart-items {
+        max-height: 400px;
+        overflow-y: auto;
+        margin-bottom: 20px;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+      }
+
+      .cart-item-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .cart-item-price {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        margin: 0 15px;
+      }
+
+      .quantity-btn {
+        background: var(--light);
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .quantity-btn:hover {
+        background: #e2e8f0;
+      }
+
+      .quantity-value {
+        margin: 0 10px;
+        font-weight: 600;
+      }
+
+      .cart-item-remove {
+        background: none;
+        border: none;
+        color: var(--secondary);
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+
+      .cart-empty {
+        text-align: center;
+        padding: 30px;
+        color: var(--text);
+      }
+
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      /* Image Gallery Modal */
+      .image-gallery-modal {
+        max-width: 800px;
+      }
+
+      .gallery-main-image {
+        width: 100%;
+        height: 400px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .gallery-main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-thumbnails {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .gallery-thumbnail {
+        width: 80px;
+        height: 80px;
+        border-radius: 6px;
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.3s, transform 0.3s;
+      }
+
+      .gallery-thumbnail:hover,
+      .gallery-thumbnail.active {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      .gallery-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+        }
+
+        nav ul {
+          margin-top: 20px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 5px 10px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .modal-content {
+          width: 95%;
+          padding: 20px;
+        }
+
+        .cart-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .cart-item-quantity {
+          margin: 10px 0;
+        }
+
+        .gallery-main-image {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <div class="logo">
+          <i class="fas fa-laptop-code"></i>
+          <span>Dodi Computer (Dc)</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#contact">Kontak</a></li>
+            <li class="cart-icon" onclick="openCartModal()">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </li>
+          </ul>
+        </nav>
+        <a href="#contact" class="cta-button">Hubungi Kami</a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Solusi Lengkap untuk Kebutuhan Teknologi Anda</h1>
+        <p>
+          Kami menyediakan laptop berkualitas dengan harga terbaik dan layanan
+          service komputer profesional untuk menjaga perangkat Anda tetap
+          optimal.
+        </p>
+        <a href="#products" class="cta-button">Lihat Produk</a>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Layanan Kami</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Service & Perbaikan</h3>
+            <p>
+              Layanan perbaikan komputer dan laptop dengan teknisi berpengalaman
+              dan bergaransi.
+            </p>
+            <button
+              class="cta-button"
+              onclick="openServiceModal('Service & Perbaikan')"
+            >
+              Pesan Layanan
+            </button>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3>Upgrade Hardware</h3>
+            <p>
+              Meningkatkan performa komputer dengan upgrade RAM, SSD, VGA, dan
+              komponen lainnya.
+            </p>
+            <button
+              class="cta-button"
+              onclick="openServiceModal('Upgrade Hardware')"
+            >
+              Pesan Layanan
+            </button>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Instalasi Software</h3>
+            <p>
+              Instalasi OS, aplikasi, antivirus, dan software lainnya sesuai
+              kebutuhan Anda.
+            </p>
+            <button
+              class="cta-button"
+              onclick="openServiceModal('Instalasi Software')"
+            >
+              Pesan Layanan
+            </button>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3>Jaringan & Internet</h3>
+            <p>
+              Setup jaringan LAN, WiFi, troubleshooting koneksi internet, dan
+              konsultasi IT.
+            </p>
+            <button
+              class="cta-button"
+              onclick="openServiceModal('Jaringan & Internet')"
+            >
+              Pesan Layanan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="section-title">Produk Unggulan</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-img" onclick="openImageGallery('lenovo')">
+              <img src="1.jpg" alt="Lenovo Laptop" />
+            </div>
+            <div class="product-info">
+              <h3>Lenovo ThinkPad X1 carbon</h3>
+              <p>Cocok Untuk desain grafis</p>
+              <div class="product-price">Rp 5.000.000</div>
+              <button
+                class="cta-button"
+                onclick="addToCart('Lenovo ThinkPad', 5000000, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGVub3ZvJTIwbGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60')"
+              >
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" onclick="openImageGallery('ultrabook')">
+              <img src="2.jpg" alt="Ultrabook Ringan" />
+            </div>
+            <div class="product-info">
+              <h3>Lenovo Ideapad I340</h3>
+              <p>Portabel dengan baterai tahan lama</p>
+              <div class="product-price">Rp 4.500.000</div>
+              <button
+                class="cta-button"
+                onclick="addToCart('Ultrabook Ringan', 4500000, 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60')"
+              >
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" onclick="openImageGallery('bisnis')">
+              <img src="3.jpg" alt="Laptop T495" />
+            </div>
+            <div class="product-info">
+              <h3>Lenovo T495</h3>
+              <p>Spesifikasi Tinggi Cocok Untuk Kebutuhan gaming dan editing</p>
+              <div class="product-price">Rp 4.750.000</div>
+              <button
+                class="cta-button"
+                onclick="addToCart('Laptop Bisnis', 4750000, 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60')"
+              >
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" onclick="openImageGallery('allinone')">
+              <img src="4.jpg" alt="Lenovo ThinkPad T480" />
+            </div>
+            <div class="product-info">
+              <h3>Lenovo ThinkPad T480</h3>
+              <p>Solusi Untuk Kebutuhan Sehari hari</p>
+              <div class="product-price">Rp 3.999.000</div>
+              <button
+                class="cta-button"
+                onclick="addToCart('All-in-One PC', 3999000, 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YWxsJTIwaW4lMjBvbmUlMjBwY3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60')"
+              >
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Apa Kata Pelanggan Kami</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Laptop yang saya beli berkualitas tinggi dan layanan purna
+              jualnya sangat memuaskan. Teknisinya juga ramah dan profesional."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">AS</div>
+              <div>
+                <h4>Deni Setiawan</h4>
+                <p>Freelancer Designer</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Komputer kantor kami diperbaiki dengan cepat dan hasilnya
+              memuaskan. Harga juga terjangkau. Recommended!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">SM</div>
+              <div>
+                <h4>Nden Sahyudi</h4>
+                <p>Pemilik Bisnis</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Service laptop saya yang rusak parah berhasil diperbaiki dengan
+              biaya yang wajar. Sekarang berjalan seperti baru lagi."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">RD</div>
+              <div>
+                <h4>Rivaldy Hafidz</h4>
+                <p>Mahasiswa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Informasi Kontak</h3>
+            <div class="contact-detail">
+              <i class="fas fa-map-marker-alt"></i>
+              <p>Jl.Menuju Keberkahan Hidup No.2</p>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-phone"></i>
+              <p>(021) 4567-8901</p>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-envelope"></i>
+              <p>info@dodicomputer.com</p>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-clock"></i>
+              <p>Senin - Sabtu: 09.00 - 18.00</p>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-whatsapp"></i>
+              <p>+62 812-3456-7890 (WhatsApp)</p>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <input
+                type="text"
+                id="name"
+                placeholder="Nama Lengkap"
+                required
+              />
+              <input
+                type="email"
+                id="email"
+                placeholder="Alamat Email"
+                required
+              />
+              <input
+                type="tel"
+                id="phone"
+                placeholder="Nomor Telepon"
+                required
+              />
+              <textarea
+                id="message"
+                placeholder="Pesan Anda"
+                rows="5"
+                required
+              ></textarea>
+              <button type="submit">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-col">
+            <h4>Dodi Computer</h4>
+            <p>
+              Solusi lengkap untuk kebutuhan teknologi Anda. Menyediakan laptop
+              berkualitas dan layanan service komputer profesional.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Produk</h4>
+            <ul>
+              <li><a href="#">Laptop Gaming</a></li>
+              <li><a href="#">Ultrabook</a></li>
+              <li><a href="#">Laptop Bisnis</a></li>
+              <li><a href="#">All-in-One PC</a></li>
+              <li><a href="#">Aksesoris</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="#">Service & Perbaikan</a></li>
+              <li><a href="#">Upgrade Hardware</a></li>
+              <li><a href="#">Instalasi Software</a></li>
+              <li><a href="#">Jaringan & Internet</a></li>
+              <li><a href="#">Konsultasi IT</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Bantuan</h4>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Syarat & Ketentuan</a></li>
+              <li><a href="#">Kebijakan Privasi</a></li>
+              <li><a href="#">Cara Pembelian</a></li>
+              <li><a href="#">Garansi</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Dodi Computer. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+      <div class="modal-content cart-modal">
+        <span class="close-modal" onclick="closeModal('cartModal')"
+          >&times;</span
+        >
+        <h2 class="modal-title">Keranjang Belanja</h2>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be dynamically inserted here -->
+        </div>
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+        <button
+          class="cta-button"
+          id="checkoutButton"
+          onclick="openOrderModal()"
+          style="width: 100%"
+        >
+          Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('orderModal')"
+          >&times;</span
+        >
+        <h2 class="modal-title">Form Pemesanan</h2>
+        <div class="order-summary" id="orderSummary">
+          <!-- Order summary will be dynamically inserted here -->
+        </div>
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="customerName">Nama Lengkap</label>
+            <input type="text" id="customerName" required />
+          </div>
+          <div class="form-group">
+            <label for="customerEmail">Email</label>
+            <input type="email" id="customerEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Nomor Telepon</label>
+            <input type="tel" id="customerPhone" required />
+          </div>
+          <div class="form-group">
+            <label for="customerAddress">Alamat Pengiriman</label>
+            <textarea id="customerAddress" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="paymentMethod">Metode Pembayaran</label>
+            <select id="paymentMethod" required>
+              <option value="">Pilih Metode</option>
+              <option value="transfer">Transfer Bank</option>
+              <option value="cod">Cash on Delivery (COD)</option>
+              <option value="credit">Kartu Kredit</option>
+            </select>
+          </div>
+          <button type="submit" class="cta-button">Pesan Sekarang</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('serviceModal')"
+          >&times;</span
+        >
+        <h2 class="modal-title">Pesan Layanan</h2>
+        <form id="serviceForm">
+          <div class="form-group">
+            <label for="serviceType">Jenis Layanan</label>
+            <input type="text" id="serviceType" readonly />
+          </div>
+          <div class="form-group">
+            <label for="serviceName">Nama Lengkap</label>
+            <input type="text" id="serviceName" required />
+          </div>
+          <div class="form-group">
+            <label for="serviceEmail">Email</label>
+            <input type="email" id="serviceEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="servicePhone">Nomor Telepon</label>
+            <input type="tel" id="servicePhone" required />
+          </div>
+          <div class="form-group">
+            <label for="deviceType">Jenis Perangkat</label>
+            <select id="deviceType" required>
+              <option value="">Pilih Perangkat</option>
+              <option value="laptop">Laptop</option>
+              <option value="pc">PC Desktop</option>
+              <option value="printer">Printer</option>
+              <option value="other">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="problemDescription">Deskripsi Masalah</label>
+            <textarea id="problemDescription" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="cta-button">Pesan Layanan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Image Gallery Modal -->
+    <div id="imageGalleryModal" class="modal">
+      <div class="modal-content image-gallery-modal">
+        <span class="close-modal" onclick="closeModal('imageGalleryModal')"
+          >&times;</span
+        >
+        <h2 class="modal-title" id="galleryProductName">Galeri Produk</h2>
+        <div class="gallery-main-image">
+          <img id="mainGalleryImage" src="" alt="Produk" />
+        </div>
+        <div class="gallery-thumbnails" id="galleryThumbnails">
+          <!-- Thumbnails will be dynamically inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <div class="success-message">
+          <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2 class="modal-title">Pesanan Berhasil!</h2>
+          <p>
+            Terima kasih telah melakukan pemesanan. Tim kami akan segera
+            menghubungi Anda untuk konfirmasi.
+          </p>
+          <button class="cta-button" onclick="closeModal('successModal')">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Cart functionality
+      let cart = [];
+      const cartCountElement = document.querySelector(".cart-count");
+      const cartItemsElement = document.getElementById("cartItems");
+      const cartTotalElement = document.getElementById("cartTotal");
+      const checkoutButton = document.getElementById("checkoutButton");
+
+      // Product images data
+      const productImages = {
+        lenovo: [
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGVub3ZvJTIwbGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bGVub3ZvJTIwbGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bGVub3ZvJTIwbGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+        ],
+        ultrabook: [
+          "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+        ],
+        bisnis: [
+          "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFwdG9wfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+        ],
+        allinone: [
+          "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YWxsJTIwaW4lMjBvbmUlMjBwY3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YWxsJTIwaW4lMjBvbmUlMjBwY3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+          "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWxsJTIwaW4lMjBvbmUlMjBwY3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+        ],
+      };
+
+      // Format currency to Rupiah
+      function formatRupiah(amount) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      // Add item to cart
+      function addToCart(productName, price, imageUrl) {
+        const existingItem = cart.find((item) => item.name === productName);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            name: productName,
+            price: price,
+            quantity: 1,
+            image: imageUrl,
+          });
+        }
+
+        updateCart();
+        showNotification(`${productName} berhasil ditambahkan ke keranjang!`);
+      }
+
+      // Remove item from cart
+      function removeFromCart(productName) {
+        cart = cart.filter((item) => item.name !== productName);
+        updateCart();
+      }
+
+      // Update item quantity
+      function updateQuantity(productName, change) {
+        const item = cart.find((item) => item.name === productName);
+
+        if (item) {
+          item.quantity += change;
+
+          if (item.quantity <= 0) {
+            removeFromCart(productName);
+          } else {
+            updateCart();
+          }
+        }
+      }
+
+      // Update cart UI
+      function updateCart() {
+        // Update cart count
+        const totalItems = cart.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+        cartCountElement.textContent = totalItems;
+
+        // Update cart items
+        cartItemsElement.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartItemsElement.innerHTML =
+            '<div class="cart-empty">Keranjang belanja kosong</div>';
+          checkoutButton.disabled = true;
+          checkoutButton.style.opacity = "0.5";
+          cartTotalElement.textContent = formatRupiah(0);
+          return;
+        }
+
+        checkoutButton.disabled = false;
+        checkoutButton.style.opacity = "1";
+
+        let totalPrice = 0;
+
+        cart.forEach((item) => {
+          const itemTotal = item.price * item.quantity;
+          totalPrice += itemTotal;
+
+          const cartItemElement = document.createElement("div");
+          cartItemElement.className = "cart-item";
+          cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatRupiah(
+                          item.price
+                        )}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity('${
+                          item.name
+                        }', -1)">-</button>
+                        <span class="quantity-value">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity('${
+                          item.name
+                        }', 1)">+</button>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart('${
+                      item.name
+                    }')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+
+          cartItemsElement.appendChild(cartItemElement);
+        });
+
+        cartTotalElement.textContent = formatRupiah(totalPrice);
+      }
+
+      // Show notification
+      function showNotification(message) {
+        // Create notification element
+        const notification = document.createElement("div");
+        notification.textContent = message;
+        notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--accent);
+                color: var(--dark);
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                z-index: 3000;
+                font-weight: 600;
+                animation: slideIn 0.3s, slideOut 0.3s 2.7s;
+            `;
+
+        document.body.appendChild(notification);
+
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+
+      // Open image gallery
+      function openImageGallery(productType) {
+        const images = productImages[productType];
+        if (!images || images.length === 0) return;
+
+        const mainImage = document.getElementById("mainGalleryImage");
+        const thumbnailsContainer =
+          document.getElementById("galleryThumbnails");
+        const productName = document.getElementById("galleryProductName");
+
+        // Set product name based on type
+        const productNames = {
+          lenovo: "Lenovo ThinkPad",
+          ultrabook: "Ultrabook Ringan",
+          bisnis: "Laptop Bisnis",
+          allinone: "All-in-One PC",
+        };
+
+        productName.textContent = `Galeri ${productNames[productType]}`;
+
+        // Set main image
+        mainImage.src = images[0];
+        mainImage.alt = productNames[productType];
+
+        // Clear and create thumbnails
+        thumbnailsContainer.innerHTML = "";
+
+        images.forEach((image, index) => {
+          const thumbnail = document.createElement("div");
+          thumbnail.className = `gallery-thumbnail ${
+            index === 0 ? "active" : ""
+          }`;
+          thumbnail.innerHTML = `<img src="${image}" alt="${
+            productNames[productType]
+          } ${index + 1}" />`;
+
+          thumbnail.addEventListener("click", () => {
+            // Update main image
+            mainImage.src = image;
+
+            // Update active thumbnail
+            document.querySelectorAll(".gallery-thumbnail").forEach((thumb) => {
+              thumb.classList.remove("active");
+            });
+            thumbnail.classList.add("active");
+          });
+
+          thumbnailsContainer.appendChild(thumbnail);
+        });
+
+        document.getElementById("imageGalleryModal").style.display = "flex";
+      }
+
+      // Modal functions
+      function openCartModal() {
+        document.getElementById("cartModal").style.display = "flex";
+      }
+
+      function openOrderModal() {
+        // Close cart modal
+        closeModal("cartModal");
+
+        // Update order summary
+        const orderSummaryElement = document.getElementById("orderSummary");
+        orderSummaryElement.innerHTML = "";
+
+        let totalPrice = 0;
+
+        cart.forEach((item) => {
+          const itemTotal = item.price * item.quantity;
+          totalPrice += itemTotal;
+
+          const orderItemElement = document.createElement("div");
+          orderItemElement.className = "order-item";
+          orderItemElement.innerHTML = `
+                    <span>${item.name} (${item.quantity}x)</span>
+                    <span>${formatRupiah(itemTotal)}</span>
+                `;
+
+          orderSummaryElement.appendChild(orderItemElement);
+        });
+
+        const orderTotalElement = document.createElement("div");
+        orderTotalElement.className = "order-total";
+        orderTotalElement.innerHTML = `
+                <span>Total:</span>
+                <span>${formatRupiah(totalPrice)}</span>
+            `;
+
+        orderSummaryElement.appendChild(orderTotalElement);
+
+        document.getElementById("orderModal").style.display = "flex";
+      }
+
+      function openServiceModal(serviceType) {
+        document.getElementById("serviceType").value = serviceType;
+        document.getElementById("serviceModal").style.display = "flex";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      // Form submissions
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          closeModal("orderModal");
+          document.getElementById("successModal").style.display = "flex";
+
+          // Clear cart after successful order
+          cart = [];
+          updateCart();
+
+          this.reset();
+        });
+
+      document
+        .getElementById("serviceForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          closeModal("serviceModal");
+          document.getElementById("successModal").style.display = "flex";
+          this.reset();
+        });
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Pesan Anda telah berhasil dikirim! Kami akan menghubungi Anda segera."
+          );
+          this.reset();
+        });
+
+      // Close modal when clicking outside
+      window.addEventListener("click", function (e) {
+        const modals = document.querySelectorAll(".modal");
+        modals.forEach((modal) => {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+
+      // Initialize cart
+      updateCart();
+
+      // Add CSS for notification animation
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
